@@ -199,7 +199,7 @@ def footer(data: dict, lang: str) -> str:
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand-block"><img src="{esc(s["logo_primary"])}" alt="{esc(s["brand"])}" width="240" height="240"><p>{esc(t["footer_text"])}</p><p>{esc(s["city"])} · {esc(s["address"])}</p></div>
+      <div class="footer-brand-block"><img class="footer-logo" src="{esc(s.get("logo_footer", s["logo"]))}" alt="{esc(s["brand"])}" width="430" height="385"><p>{esc(t["footer_text"])}</p><p>{esc(s["city"])} · {esc(s["address"])}</p></div>
       <div class="footer-column"><strong>{esc(t["nav_home"])}</strong><a href="{page_url(lang,"dance")}">{esc(t["nav_dance"])}</a><a href="{page_url(lang,"flow")}">{esc(t["nav_flow"])}</a><a href="{page_url(lang,"schedule")}">{esc(t["nav_schedule"])}</a><a href="{page_url(lang,"trainers")}">{esc(t["nav_trainers"])}</a><a href="{page_url(lang,"rent")}">{esc(t["nav_rent"])}</a></div>
       <div class="footer-column"><strong>{esc(t["footer_contact"])}</strong><a href="mailto:{esc(s["contact_email"])}">{esc(s["contact_email"])}</a><a href="{esc(phone_href)}">{esc(s["phone"])}</a><a href="{esc(s["instagram_url"])}" target="_blank" rel="noopener">Instagram ↗</a></div>
       <div class="footer-column"><strong>{esc(t["footer_legal"])}</strong><a href="{page_url(lang, "privacy")}">{esc(t["privacy"])}</a><a href="{page_url(lang, "imprint")}">{esc(t["imprint"])}</a><a href="{page_url(lang, "terms")}">{esc(t["terms"])}</a></div>

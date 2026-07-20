@@ -21,7 +21,8 @@
     "legal_representative": "[Ответственное лицо]",
     "legal_tax_id": "[Steuernummer / USt-IdNr., если есть]",
     "rental_image": "/media/studio-room.webp",
-    "rental_detail_image": "/media/flow-tools.webp"
+    "rental_detail_image": "/media/flow-tools.webp",
+    "logo_footer": "/media/footer-logo.png"
   },
   "directions": [
     {

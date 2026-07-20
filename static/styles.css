@@ -215,7 +215,7 @@ details.faq p{margin:0 0 23px;color:var(--muted);max-width:66ch}
 .contact-card>div:last-child{justify-self:end}
 .site-footer{background:var(--black);color:#fff;padding:72px 0 34px;border-top:1px solid var(--line-dark)}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:42px}
-.footer-brand-block img{width:165px;margin-bottom:18px}
+.footer-logo{display:block;width:min(148px,100%);height:auto;max-height:138px;object-fit:contain;object-position:left center;margin-bottom:20px;filter:drop-shadow(0 0 10px rgba(202,166,95,.18))}
 .footer-grid p,.footer-grid a{color:rgba(255,255,255,.58)}
 .footer-column{display:grid;align-content:start;gap:9px}
 .footer-column strong{margin-bottom:8px;color:var(--gold-light)}
