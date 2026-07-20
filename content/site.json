@@ -1,0 +1,747 @@
+{
+  "settings": {
+    "brand": "Lesch Flow",
+    "city": "[Город]",
+    "domain": "https://example.com",
+    "indexable": false,
+    "contact_email": "hello@example.com",
+    "phone": "+49 000 0000000",
+    "address": "[Адрес студии]",
+    "instagram_url": "https://instagram.com/",
+    "booking_url": "",
+    "default_language": "de",
+    "logo": "/media/logo-transparent.png",
+    "logo_primary": "/media/logo-primary.webp",
+    "favicon": "/media/favicon.png",
+    "hero_image": "/media/hero-founder.webp",
+    "founder_image": "/media/founder-portrait.webp",
+    "studio_image": "/media/studio-room.webp",
+    "flow_image": "/media/flow-tools.webp",
+    "legal_name": "[Имя / название бизнеса]",
+    "legal_representative": "[Ответственное лицо]",
+    "legal_tax_id": "[Steuernummer / USt-IdNr., если есть]",
+    "rental_image": "/media/studio-room.webp",
+    "rental_detail_image": "/media/flow-tools.webp"
+  },
+  "directions": [
+    {
+      "slug": "dance",
+      "code": "DANCE",
+      "image": "/media/direction-dance.webp",
+      "title": {
+        "de": "Dance",
+        "ru": "Танцы"
+      },
+      "tagline": {
+        "de": "Ausdruck · Technik · Energie",
+        "ru": "Выразительность · Техника · Энергия"
+      },
+      "summary": {
+        "de": "Choreografie, Körpergefühl und Präsenz. Klar aufgebaut, musikalisch und ohne unnötigen Leistungsdruck.",
+        "ru": "Хореография, чувство тела и уверенность. Понятная техника, музыкальность и развитие без лишнего давления."
+      },
+      "benefits": {
+        "de": [
+          "Mehr Sicherheit in Bewegung",
+          "Technik und klare Linien",
+          "Musikalität und Ausdruck"
+        ],
+        "ru": [
+          "Уверенность в движении",
+          "Техника и красивые линии",
+          "Музыкальность и выразительность"
+        ]
+      },
+      "programs": [
+        {
+          "id": "heels",
+          "name": {
+            "de": "High Heels",
+            "ru": "High Heels"
+          },
+          "level": {
+            "de": "Beginner · Open Level",
+            "ru": "Начинающие · Open Level"
+          },
+          "text": {
+            "de": "Grundlagen, Haltung, Walks und Choreografie — Schritt für Schritt.",
+            "ru": "База, осанка, проходки и хореография — постепенно и понятно."
+          }
+        },
+        {
+          "id": "choreo",
+          "name": {
+            "de": "Dance Choreo",
+            "ru": "Dance Choreo"
+          },
+          "level": {
+            "de": "Open Level",
+            "ru": "Open Level"
+          },
+          "text": {
+            "de": "Musikalische Kombinationen, Dynamik und ein eigener Bewegungsstil.",
+            "ru": "Музыкальные связки, динамика и развитие собственного стиля движения."
+          }
+        },
+        {
+          "id": "beginner",
+          "name": {
+            "de": "Dance Beginner",
+            "ru": "Dance Beginner"
+          },
+          "level": {
+            "de": "Einsteigerinnen",
+            "ru": "Начинающие"
+          },
+          "text": {
+            "de": "Ein ruhiger Einstieg in Rhythmus, Koordination und grundlegende Bewegungsmuster.",
+            "ru": "Спокойное знакомство с ритмом, координацией и базовыми движениями."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "flow",
+      "code": "FLOW",
+      "image": "/media/direction-flow.webp",
+      "title": {
+        "de": "Flow",
+        "ru": "Flow"
+      },
+      "tagline": {
+        "de": "Mobilität · Rücken · Regeneration",
+        "ru": "Мобильность · Спина · Восстановление"
+      },
+      "summary": {
+        "de": "Bewusste Bewegung für mehr Beweglichkeit, einen stabilen Rücken und ein besseres Körpergefühl im Alltag.",
+        "ru": "Осознанное движение для гибкости, устойчивой спины и более комфортного самочувствия в повседневной жизни."
+      },
+      "benefits": {
+        "de": [
+          "Mehr Beweglichkeit",
+          "Stabilität für den Rücken",
+          "Ruhige, kontrollierte Progression"
+        ],
+        "ru": [
+          "Больше подвижности",
+          "Поддержка и стабильность спины",
+          "Спокойная контролируемая прогрессия"
+        ]
+      },
+      "programs": [
+        {
+          "id": "stretching",
+          "name": {
+            "de": "Stretching",
+            "ru": "Растяжка"
+          },
+          "level": {
+            "de": "Alle Levels",
+            "ru": "Все уровни"
+          },
+          "text": {
+            "de": "Ganzkörper-Dehnung mit sauberer Technik, Atem und individueller Intensität.",
+            "ru": "Растяжка всего тела с безопасной техникой, дыханием и индивидуальной интенсивностью."
+          }
+        },
+        {
+          "id": "healthy-back",
+          "name": {
+            "de": "Gesunder Rücken",
+            "ru": "Здоровая спина"
+          },
+          "level": {
+            "de": "Alle Levels",
+            "ru": "Все уровни"
+          },
+          "text": {
+            "de": "Mobilisation, sanfte Kräftigung und bewusste Haltung für den Alltag.",
+            "ru": "Мобилизация, мягкое укрепление и осознанная работа с осанкой для повседневной жизни."
+          }
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "day": "mo",
+      "time": "18:00",
+      "direction": "dance",
+      "program": "heels",
+      "title": {
+        "de": "High Heels Beginner",
+        "ru": "High Heels Beginner"
+      },
+      "duration": 60,
+      "level": {
+        "de": "Beginner",
+        "ru": "Начинающие"
+      },
+      "spots": 6
+    },
+    {
+      "day": "mo",
+      "time": "19:15",
+      "direction": "flow",
+      "program": "stretching",
+      "title": {
+        "de": "Stretching Full Body",
+        "ru": "Растяжка Full Body"
+      },
+      "duration": 60,
+      "level": {
+        "de": "Alle Levels",
+        "ru": "Все уровни"
+      },
+      "spots": 5
+    },
+    {
+      "day": "tu",
+      "time": "18:30",
+      "direction": "dance",
+      "program": "beginner",
+      "title": {
+        "de": "Dance Beginner",
+        "ru": "Dance Beginner"
+      },
+      "duration": 60,
+      "level": {
+        "de": "Beginner",
+        "ru": "Начинающие"
+      },
+      "spots": 8
+    },
+    {
+      "day": "we",
+      "time": "18:00",
+      "direction": "flow",
+      "program": "healthy-back",
+      "title": {
+        "de": "Gesunder Rücken",
+        "ru": "Здоровая спина"
+      },
+      "duration": 60,
+      "level": {
+        "de": "Alle Levels",
+        "ru": "Все уровни"
+      },
+      "spots": 7
+    },
+    {
+      "day": "th",
+      "time": "19:00",
+      "direction": "dance",
+      "program": "choreo",
+      "title": {
+        "de": "Dance Choreo",
+        "ru": "Dance Choreo"
+      },
+      "duration": 75,
+      "level": {
+        "de": "Open Level",
+        "ru": "Open Level"
+      },
+      "spots": 4
+    },
+    {
+      "day": "fr",
+      "time": "18:30",
+      "direction": "flow",
+      "program": "stretching",
+      "title": {
+        "de": "Stretching & Mobility",
+        "ru": "Растяжка и мобильность"
+      },
+      "duration": 60,
+      "level": {
+        "de": "Alle Levels",
+        "ru": "Все уровни"
+      },
+      "spots": 6
+    },
+    {
+      "day": "sa",
+      "time": "12:00",
+      "direction": "dance",
+      "program": "heels",
+      "title": {
+        "de": "High Heels Choreo",
+        "ru": "High Heels Choreo"
+      },
+      "duration": 75,
+      "level": {
+        "de": "Base",
+        "ru": "База"
+      },
+      "spots": 5
+    }
+  ],
+  "founder": {
+    "image": "/media/founder-portrait.webp",
+    "role": {
+      "de": "Gründerin · Trainerin",
+      "ru": "Основательница · Тренер"
+    },
+    "title": {
+      "de": "Bewegung darf fordern — und sich trotzdem sicher anfühlen.",
+      "ru": "Движение может быть интенсивным и при этом оставаться безопасным."
+    },
+    "text": {
+      "de": "Lesch Flow verbindet Tanz, bewusste Körperarbeit und eine klare, verständliche Methodik. Im Mittelpunkt stehen nicht Vergleiche, sondern ein stabiler Fortschritt, Freude an Bewegung und ein gutes Gefühl im eigenen Körper.",
+      "ru": "Lesch Flow объединяет танец, осознанную работу с телом и понятную методику. В центре — не сравнение с другими, а устойчивый прогресс, удовольствие от движения и хорошее ощущение собственного тела."
+    }
+  },
+  "prices": [
+    {
+      "name": {
+        "de": "Probestunde",
+        "ru": "Пробное занятие"
+      },
+      "price": "10 €",
+      "detail": {
+        "de": "Einmalig für neue Kundinnen",
+        "ru": "Один раз для новых клиентов"
+      },
+      "featured": false
+    },
+    {
+      "name": {
+        "de": "Einzelstunde",
+        "ru": "Разовое занятие"
+      },
+      "price": "15 €",
+      "detail": {
+        "de": "Flexibel buchbar",
+        "ru": "Гибкая запись"
+      },
+      "featured": false
+    },
+    {
+      "name": {
+        "de": "4er-Karte",
+        "ru": "Абонемент на 4"
+      },
+      "price": "50 €",
+      "detail": {
+        "de": "Für Dance und Flow",
+        "ru": "Для Dance и Flow"
+      },
+      "featured": true
+    },
+    {
+      "name": {
+        "de": "8er-Karte",
+        "ru": "Абонемент на 8"
+      },
+      "price": "90 €",
+      "detail": {
+        "de": "Für Dance und Flow",
+        "ru": "Для Dance и Flow"
+      },
+      "featured": false
+    }
+  ],
+  "translations": {
+    "de": {
+      "locale": "de-DE",
+      "language_name": "Deutsch",
+      "switch_label": "RU",
+      "skip": "Zum Inhalt springen",
+      "nav_home": "Start",
+      "nav_dance": "Dance",
+      "nav_flow": "Flow",
+      "nav_schedule": "Kursplan",
+      "nav_studio": "Studio",
+      "book": "Platz buchen",
+      "hero_kicker": "DANCE · FLOW · LESCH",
+      "hero_title": "Tanz für Energie. Flow für deinen Körper.",
+      "hero_text": "Zwei Richtungen, ein gemeinsamer Ansatz: klare Anleitung, kleine Gruppen und Bewegung, die dich langfristig stärker, freier und sicherer macht.",
+      "hero_primary": "Kurs auswählen",
+      "hero_secondary": "Richtungen ansehen",
+      "hero_badge_1": "Kleine Gruppen",
+      "hero_badge_2": "Deutsch · Русский",
+      "hero_badge_3": "Online buchbar",
+      "directions_kicker": "Zwei Richtungen",
+      "directions_title": "Wähle, was dein Körper heute braucht.",
+      "directions_text": "Dance gibt Energie und Ausdruck. Flow schafft Beweglichkeit, Stabilität und Ruhe. Beide Richtungen können flexibel kombiniert werden.",
+      "open_direction": "Mehr erfahren",
+      "programs_label": "Formate",
+      "why_title": "Was passt zu mir?",
+      "why_dance": "Ich möchte tanzen, mich ausdrücken und Choreografie lernen.",
+      "why_flow": "Ich möchte beweglicher werden, meinen Rücken stärken und bewusster trainieren.",
+      "schedule_kicker": "Diese Woche",
+      "schedule_title": "Kursplan",
+      "schedule_text": "Wähle Dance oder Flow, filtere nach dem passenden Tag und reserviere deinen Platz direkt beim gewünschten Termin.",
+      "filter_all": "Alle Richtungen",
+      "minutes": "Min.",
+      "spots": "Plätze frei",
+      "spot": "Platz frei",
+      "reserve": "Reservieren",
+      "empty_schedule": "Für diese Filter sind noch keine Kurse eingetragen.",
+      "days": {
+        "all": "Alle Tage",
+        "mo": "Mo",
+        "tu": "Di",
+        "we": "Mi",
+        "th": "Do",
+        "fr": "Fr",
+        "sa": "Sa",
+        "su": "So"
+      },
+      "founder_kicker": "Die Haltung dahinter",
+      "founder_button": "Studio kennenlernen",
+      "prices_kicker": "Preise",
+      "prices_title": "Einfach starten. Dance und Flow kombinieren.",
+      "prices_text": "Ein gemeinsames Kartensystem hält die Buchung verständlich und gibt Kundinnen Flexibilität.",
+      "popular": "Empfohlen",
+      "studio_kicker": "Das Studio",
+      "studio_title": "Ein persönlicher Raum für konzentrierte Bewegung.",
+      "studio_text": "Spiegel, Trainingsmaterial und eine ruhige Atmosphäre. Der Raum unterstützt sowohl choreografisches Training als auch bewusste Körperarbeit.",
+      "studio_features": [
+        "Spiegelsaal",
+        "Kleine Gruppen",
+        "Trainingsmaterial",
+        "Persönliche Begleitung"
+      ],
+      "faq_kicker": "Gut zu wissen",
+      "faq_title": "Häufige Fragen",
+      "faq": [
+        {
+          "q": "Kann ich ohne Erfahrung starten?",
+          "a": "Ja. Die Beginner-Formate beginnen mit Grundlagen. Tempo und Intensität werden nachvollziehbar aufgebaut."
+        },
+        {
+          "q": "Kann ich Dance und Flow kombinieren?",
+          "a": "Ja. Die Karten sind für beide Richtungen gedacht. So kannst du Tanztraining und körperlichen Ausgleich verbinden."
+        },
+        {
+          "q": "Was brauche ich für Flow?",
+          "a": "Bequeme Kleidung, Wasser und gegebenenfalls warme Socken. Matten und grundlegendes Material stehen im Studio bereit."
+        },
+        {
+          "q": "Wie funktioniert die Buchung?",
+          "a": "Klicke auf „Platz buchen“. Solange die Online-Buchung noch nicht aktiv ist, bestätigt das Studio deine Anfrage persönlich per E-Mail."
+        },
+        {
+          "q": "Kann ich das Studio mieten?",
+          "a": "Ja. Der Raum kann für Proben, Workshops, Einzeltraining und Content-Produktion angefragt werden. Die Konditionen werden individuell bestätigt."
+        }
+      ],
+      "cta_title": "Welche Richtung möchtest du ausprobieren?",
+      "cta_text": "Starte mit Dance, Flow oder kombiniere beides. Wähle einen Termin oder sende eine kurze Anfrage.",
+      "cta_primary": "Platz buchen",
+      "cta_secondary": "Kursplan ansehen",
+      "footer_text": "Dance und bewusste Körperarbeit in kleinen Gruppen.",
+      "footer_contact": "Kontakt",
+      "footer_legal": "Rechtliches",
+      "privacy": "Datenschutz",
+      "imprint": "Impressum",
+      "terms": "AGB",
+      "dialog_title": "Anfrage senden",
+      "dialog_text": "Für Kurs- oder Mietanfragen wird eine Nachricht in deinem E-Mail-Programm vorbereitet. Auf der Website werden keine Formulardaten gespeichert.",
+      "field_name": "Name",
+      "field_email": "E-Mail",
+      "field_course": "Kurs / Termin",
+      "field_message": "Nachricht",
+      "field_message_placeholder": "Optional: Frage oder Hinweis",
+      "send_request": "E-Mail vorbereiten",
+      "close": "Schließen",
+      "legal_placeholder": "Vor dem öffentlichen Start müssen die rechtlich geprüften Angaben des tatsächlichen Betreibers eingesetzt werden.",
+      "schedule_page_title": "Kursplan und Buchung",
+      "studio_page_title": "Studio und Konzept",
+      "dance_page_title": "Dance: Ausdruck, Technik und Energie",
+      "flow_page_title": "Flow: Beweglichkeit, Rücken und Balance",
+      "direction_schedule": "Passende Termine",
+      "direction_benefits": "Das bringt dir dieses Training",
+      "back_home": "Zur Startseite",
+      "nav_trainers": "Team",
+      "nav_rent": "Mieten",
+      "hero_badge_3_online": "Online buchbar",
+      "hero_badge_3_offline": "Anfrage per E-Mail",
+      "team_kicker": "Menschen im Studio",
+      "team_title": "Ein Team, das aufmerksam begleitet.",
+      "team_text": "Die Trainerinnen werden nicht künstlich nach Dance und Flow getrennt. Entscheidend sind Methodik, Persönlichkeit und eine klare Begleitung im Kurs.",
+      "team_cta": "Ganzes Team ansehen",
+      "team_schedule": "Kursplan ansehen",
+      "trainer_placeholder": "Profil wird ergänzt",
+      "program_book": "Platz anfragen",
+      "prices_cta": "Passenden Kurs auswählen",
+      "rent_kicker": "Raum für eigene Ideen",
+      "rent_title": "Das Studio kann auch gemietet werden.",
+      "rent_text": "Für Proben, Workshops, Einzeltraining oder Content-Produktion. Die Anfrage läuft getrennt von der regulären Kursbuchung.",
+      "rent_primary": "Mietanfrage senden",
+      "rent_secondary": "Details ansehen",
+      "rent_page_title": "Studiovermietung für Training, Workshops und Produktion",
+      "rent_page_text": "Ein klarer Anfrageprozess für Personen und Teams, die den Raum zeitweise nutzen möchten.",
+      "rent_uses_title": "Geeignet für",
+      "rent_features_title": "Was der Raum bietet",
+      "rent_note_title": "Konditionen",
+      "rent_email_subject": "Anfrage Studiovermietung",
+      "trainers_page_title": "Das Team von Lesch Flow",
+      "trainers_page_text": "Die Trainerinnen arbeiten mit einer gemeinsamen Haltung: klare Anleitung, persönliche Aufmerksamkeit und ein sicher aufgebauter Fortschritt.",
+      "rental_faq_title": "Fragen zur Vermietung",
+      "rental_faq": [
+        {
+          "q": "Wie frage ich einen Termin an?",
+          "a": "Sende eine Mietanfrage mit Datum, Uhrzeit, Dauer und Nutzungsart. Die Studioleitung bestätigt Verfügbarkeit und Konditionen persönlich."
+        },
+        {
+          "q": "Ist eine regelmäßige Nutzung möglich?",
+          "a": "Regelmäßige Termine können individuell abgestimmt werden. Verfügbarkeit und Rahmenbedingungen werden vorab festgehalten."
+        },
+        {
+          "q": "Welche Angaben werden benötigt?",
+          "a": "Gewünschter Zeitraum, Personenzahl, Art der Nutzung und besondere Anforderungen an Raum oder Ausstattung."
+        }
+      ]
+    },
+    "ru": {
+      "locale": "ru-RU",
+      "language_name": "Русский",
+      "switch_label": "DE",
+      "skip": "Перейти к содержанию",
+      "nav_home": "Главная",
+      "nav_dance": "Танцы",
+      "nav_flow": "Flow",
+      "nav_schedule": "Расписание",
+      "nav_studio": "Студия",
+      "book": "Записаться",
+      "hero_kicker": "DANCE · FLOW · LESCH",
+      "hero_title": "Танцы для энергии. Flow для тела.",
+      "hero_text": "Два направления и один подход: понятные объяснения, небольшие группы и движение, которое помогает становиться сильнее, свободнее и увереннее.",
+      "hero_primary": "Выбрать занятие",
+      "hero_secondary": "Смотреть направления",
+      "hero_badge_1": "Небольшие группы",
+      "hero_badge_2": "Deutsch · Русский",
+      "hero_badge_3": "Онлайн-запись",
+      "directions_kicker": "Два направления",
+      "directions_title": "Выбери то, что нужно телу сегодня.",
+      "directions_text": "Dance даёт энергию и помогает проявляться. Flow развивает мобильность, стабильность и спокойное ощущение тела. Направления можно сочетать.",
+      "open_direction": "Подробнее",
+      "programs_label": "Форматы",
+      "why_title": "Что выбрать?",
+      "why_dance": "Хочу танцевать, проявляться и изучать хореографию.",
+      "why_flow": "Хочу стать подвижнее, укрепить спину и тренироваться осознанно.",
+      "schedule_kicker": "На этой неделе",
+      "schedule_title": "Расписание",
+      "schedule_text": "Выберите Dance или Flow, отфильтруйте подходящий день и забронируйте место рядом с нужным занятием.",
+      "filter_all": "Все направления",
+      "minutes": "мин.",
+      "spots": "свободных мест",
+      "spot": "свободное место",
+      "reserve": "Забронировать",
+      "empty_schedule": "По выбранным фильтрам занятий пока нет.",
+      "days": {
+        "all": "Все дни",
+        "mo": "Пн",
+        "tu": "Вт",
+        "we": "Ср",
+        "th": "Чт",
+        "fr": "Пт",
+        "sa": "Сб",
+        "su": "Вс"
+      },
+      "founder_kicker": "Подход студии",
+      "founder_button": "Узнать о студии",
+      "prices_kicker": "Цены",
+      "prices_title": "Легко начать. Удобно сочетать Dance и Flow.",
+      "prices_text": "Единая система абонементов делает запись понятной и позволяет выбирать занятия из обоих направлений.",
+      "popular": "Рекомендуем",
+      "studio_kicker": "Студия",
+      "studio_title": "Личное пространство для внимательного движения.",
+      "studio_text": "Зеркала, инвентарь и спокойная атмосфера. Пространство подходит и для хореографии, и для осознанной работы с телом.",
+      "studio_features": [
+        "Зеркальный зал",
+        "Небольшие группы",
+        "Инвентарь",
+        "Персональное внимание"
+      ],
+      "faq_kicker": "Полезно знать",
+      "faq_title": "Частые вопросы",
+      "faq": [
+        {
+          "q": "Можно начать без опыта?",
+          "a": "Да. Форматы для начинающих начинаются с базы. Темп и интенсивность увеличиваются постепенно и понятно."
+        },
+        {
+          "q": "Можно сочетать Dance и Flow?",
+          "a": "Да. Абонементы рассчитаны на оба направления, поэтому танцевальные занятия удобно дополнять работой с телом."
+        },
+        {
+          "q": "Что взять на Flow?",
+          "a": "Удобную одежду, воду и при желании тёплые носки. Коврики и базовый инвентарь есть в студии."
+        },
+        {
+          "q": "Как работает запись?",
+          "a": "Нажмите «Записаться». Пока онлайн-бронирование не подключено, студия лично подтвердит запрос по email."
+        },
+        {
+          "q": "Можно арендовать студию?",
+          "a": "Да. Зал можно запросить для репетиций, мастер-классов, индивидуальных занятий и съёмок. Условия подтверждаются индивидуально."
+        }
+      ],
+      "cta_title": "Какое направление попробуешь первым?",
+      "cta_text": "Начни с Dance, Flow или сочетай оба направления. Выбери время или отправь короткий запрос.",
+      "cta_primary": "Записаться",
+      "cta_secondary": "Смотреть расписание",
+      "footer_text": "Танцы и осознанная работа с телом в небольших группах.",
+      "footer_contact": "Контакты",
+      "footer_legal": "Документы",
+      "privacy": "Конфиденциальность",
+      "imprint": "Импрессум",
+      "terms": "Условия",
+      "dialog_title": "Отправить запрос",
+      "dialog_text": "Для записи на занятие или аренды будет подготовлено письмо в почтовой программе. Данные формы не сохраняются на сайте.",
+      "field_name": "Имя",
+      "field_email": "Email",
+      "field_course": "Занятие / время",
+      "field_message": "Сообщение",
+      "field_message_placeholder": "Необязательно: вопрос или комментарий",
+      "send_request": "Подготовить письмо",
+      "close": "Закрыть",
+      "legal_placeholder": "Перед публичным запуском необходимо вставить юридически проверенные данные реального владельца сайта.",
+      "schedule_page_title": "Расписание и запись",
+      "studio_page_title": "Студия и концепция",
+      "dance_page_title": "Танцы: выразительность, техника и энергия",
+      "flow_page_title": "Flow: мобильность, спина и баланс",
+      "direction_schedule": "Подходящие занятия",
+      "direction_benefits": "Что даёт это направление",
+      "back_home": "На главную",
+      "nav_trainers": "Тренеры",
+      "nav_rent": "Аренда",
+      "hero_badge_3_online": "Онлайн-запись",
+      "hero_badge_3_offline": "Запрос по email",
+      "team_kicker": "Команда студии",
+      "team_title": "Тренеры, которые внимательно сопровождают.",
+      "team_text": "Мы не делим тренеров искусственно на Dance и Flow. Важнее методика, личный подход и понятное сопровождение на занятии.",
+      "team_cta": "Посмотреть всю команду",
+      "team_schedule": "Смотреть расписание",
+      "trainer_placeholder": "Профиль будет дополнен",
+      "program_book": "Запросить место",
+      "prices_cta": "Выбрать подходящее занятие",
+      "rent_kicker": "Пространство для ваших идей",
+      "rent_title": "Студию можно арендовать.",
+      "rent_text": "Для репетиций, мастер-классов, индивидуальных занятий или контент-съёмки. Запрос аренды отделён от обычной записи на занятия.",
+      "rent_primary": "Отправить запрос на аренду",
+      "rent_secondary": "Подробнее об аренде",
+      "rent_page_title": "Аренда студии для тренировок, мастер-классов и съёмок",
+      "rent_page_text": "Понятный сценарий запроса для специалистов и команд, которым нужно пространство на определённое время.",
+      "rent_uses_title": "Для чего подходит",
+      "rent_features_title": "Что есть в пространстве",
+      "rent_note_title": "Условия",
+      "rent_email_subject": "Запрос на аренду студии",
+      "trainers_page_title": "Команда Lesch Flow",
+      "trainers_page_text": "Тренеры работают с общим подходом: понятные объяснения, персональное внимание и безопасно выстроенный прогресс.",
+      "rental_faq_title": "Вопросы об аренде",
+      "rental_faq": [
+        {
+          "q": "Как запросить время?",
+          "a": "Отправьте дату, время, продолжительность и формат использования. Студия лично подтвердит свободное время и условия."
+        },
+        {
+          "q": "Можно арендовать зал регулярно?",
+          "a": "Регулярные часы можно согласовать индивидуально. Доступность и условия фиксируются заранее."
+        },
+        {
+          "q": "Какие данные нужны для запроса?",
+          "a": "Желаемый период, количество людей, формат использования и особые требования к залу или инвентарю."
+        }
+      ]
+    }
+  },
+  "trainers": [
+    {
+      "id": "founder",
+      "name": {
+        "de": "Studioleitung",
+        "ru": "Основательница"
+      },
+      "role": {
+        "de": "Gründerin · Trainerin",
+        "ru": "Основательница · Тренер"
+      },
+      "bio": {
+        "de": "Sie verbindet klare Methodik, Tanz und bewusste Körperarbeit zu einem sicheren, persönlichen Training.",
+        "ru": "Объединяет понятную методику, танец и осознанную работу с телом в безопасный и персональный тренировочный процесс."
+      },
+      "image": "/media/founder-portrait.webp",
+      "initials": "LF"
+    },
+    {
+      "id": "trainer-02",
+      "name": {
+        "de": "Trainerin 02",
+        "ru": "Тренер 02"
+      },
+      "role": {
+        "de": "Trainerin · Gruppenkurse",
+        "ru": "Тренер · Групповые занятия"
+      },
+      "bio": {
+        "de": "Name, Foto und persönliches Profil werden vor dem öffentlichen Start ergänzt.",
+        "ru": "Имя, фотография и личный профиль будут добавлены перед публичным запуском."
+      },
+      "image": "",
+      "initials": "02"
+    },
+    {
+      "id": "trainer-03",
+      "name": {
+        "de": "Trainerin 03",
+        "ru": "Тренер 03"
+      },
+      "role": {
+        "de": "Trainerin · Gruppenkurse",
+        "ru": "Тренер · Групповые занятия"
+      },
+      "bio": {
+        "de": "Name, Foto und persönliches Profil werden vor dem öffentlichen Start ergänzt.",
+        "ru": "Имя, фотография и личный профиль будут добавлены перед публичным запуском."
+      },
+      "image": "",
+      "initials": "03"
+    }
+  ],
+  "rental": {
+    "title": {
+      "de": "Studio mieten",
+      "ru": "Аренда студии"
+    },
+    "summary": {
+      "de": "Ein ruhiger, heller Spiegelsaal für Proben, Workshops, Einzeltraining und Content-Produktion. Verfügbarkeit und Konditionen auf Anfrage.",
+      "ru": "Светлый зеркальный зал для репетиций, мастер-классов, индивидуальных занятий и съёмок. Свободные часы и условия — по запросу."
+    },
+    "uses": {
+      "de": [
+        "Proben und Choreografie",
+        "Workshops und Kleingruppen",
+        "Foto- und Videoaufnahmen",
+        "Einzeltraining"
+      ],
+      "ru": [
+        "Репетиции и хореография",
+        "Мастер-классы и небольшие группы",
+        "Фото- и видеосъёмка",
+        "Индивидуальные занятия"
+      ]
+    },
+    "features": {
+      "de": [
+        "Spiegelwand",
+        "Trainingsboden",
+        "Flexible Buchungszeiten",
+        "Direkter Kontakt"
+      ],
+      "ru": [
+        "Зеркальная стена",
+        "Подходящий для тренировок пол",
+        "Гибкое согласование времени",
+        "Прямая связь со студией"
+      ]
+    },
+    "note": {
+      "de": "Preis, Mindestdauer, Personenzahl und Nutzungsart werden vor der Bestätigung abgestimmt.",
+      "ru": "Цена, минимальное время, количество участников и формат использования согласуются до подтверждения."
+    }
+  }
+}
