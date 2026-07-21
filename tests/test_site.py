@@ -98,10 +98,12 @@ def main() -> None:
             trainers_pos = text.find('id="trainers"')
             if schedule_pos < 0 or trainers_pos < 0 or not schedule_pos < trainers_pos:
                 failures.append(f"{rel}: trainers must appear after direction schedule")
-            if "stream-banner" not in parser.classes or "data-stream-banner" not in text:
-                failures.append(f"{rel}: Cloudflare Stream direction banner missing")
-            if "direction-page-image" in parser.classes:
-                failures.append(f"{rel}: legacy static direction hero still rendered")
+            if "direction-cinematic" not in parser.classes or "data-loop-banner" not in text:
+                failures.append(f"{rel}: native loop-video direction banner missing")
+            if "direction-page-grid" in parser.classes or "direction-page-copy" in parser.classes or "data-stream-banner" in text:
+                failures.append(f"{rel}: legacy split direction hero still rendered")
+            if "direction-cinematic-video" not in parser.classes:
+                failures.append(f"{rel}: native video element missing")
         if rel.endswith("trainers/index.html") and parser.classes.count("trainer-card") < 3:
             failures.append(f"{rel}: trainer page does not render 3 profiles")
         if rel.endswith("rent/index.html") and "rental-detail-grid" not in parser.classes:

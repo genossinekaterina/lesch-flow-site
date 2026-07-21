@@ -101,10 +101,13 @@
           }
         }
       ],
-      "video": {
-        "uid_desktop": "",
-        "uid_mobile": "",
-        "poster": "/media/direction-dance.webp"
+      "loop_video": {
+        "mp4_desktop": "",
+        "webm_desktop": "",
+        "mp4_mobile": "",
+        "webm_mobile": "",
+        "poster_desktop": "/media/direction-dance.webp",
+        "poster_mobile": "/media/direction-dance.webp"
       }
     },
     {
@@ -167,10 +170,13 @@
           }
         }
       ],
-      "video": {
-        "uid_desktop": "",
-        "uid_mobile": "",
-        "poster": "/media/direction-flow.webp"
+      "loop_video": {
+        "mp4_desktop": "",
+        "webm_desktop": "",
+        "mp4_mobile": "",
+        "webm_mobile": "",
+        "poster_desktop": "/media/direction-flow.webp",
+        "poster_mobile": "/media/direction-flow.webp"
       }
     }
   ],

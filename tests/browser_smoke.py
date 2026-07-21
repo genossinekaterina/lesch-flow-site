@@ -98,14 +98,20 @@ def run() -> None:
 
         page.set_content(inline_page("ru/dance/index.html"), wait_until="load")
         assert page.locator('[data-cta="program-booking"]').count() == 3
-        assert page.locator('[data-stream-banner]').count() == 1
-        assert page.locator('.stream-placeholder').count() == 1
+        assert page.locator('[data-loop-banner]').count() == 1
+        assert page.locator('.direction-cinematic-video').count() == 1
+        assert page.locator('.loop-video-status').count() == 1
+        box = page.locator('.direction-cinematic').bounding_box()
+        assert box and box['width'] / box['height'] > 1.35, f"Dance hero is too tall/narrow: {box}"
         dance_order = page.locator("#direction-schedule, #trainers").evaluate_all("els => els.map(el => el.id)")
         assert dance_order == ["direction-schedule", "trainers"], f"Dance section order: {dance_order}"
         page.set_content(inline_page("ru/flow/index.html"), wait_until="load")
         assert page.locator('[data-cta="program-booking"]').count() == 2
-        assert page.locator('[data-stream-banner]').count() == 1
-        assert page.locator('.stream-placeholder').count() == 1
+        assert page.locator('[data-loop-banner]').count() == 1
+        assert page.locator('.direction-cinematic-video').count() == 1
+        assert page.locator('.loop-video-status').count() == 1
+        box = page.locator('.direction-cinematic').bounding_box()
+        assert box and box['width'] / box['height'] > 1.35, f"Flow hero is too tall/narrow: {box}"
         flow_order = page.locator("#direction-schedule, #trainers").evaluate_all("els => els.map(el => el.id)")
         assert flow_order == ["direction-schedule", "trainers"], f"Flow section order: {flow_order}"
         page.set_content(inline_page("ru/trainers/index.html"), wait_until="load")
