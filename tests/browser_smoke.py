@@ -98,15 +98,22 @@ def run() -> None:
 
         page.set_content(inline_page("ru/dance/index.html"), wait_until="load")
         assert page.locator('[data-cta="program-booking"]').count() == 3
+        assert page.locator('[data-stream-banner]').count() == 1
+        assert page.locator('.stream-placeholder').count() == 1
         dance_order = page.locator("#direction-schedule, #trainers").evaluate_all("els => els.map(el => el.id)")
         assert dance_order == ["direction-schedule", "trainers"], f"Dance section order: {dance_order}"
         page.set_content(inline_page("ru/flow/index.html"), wait_until="load")
         assert page.locator('[data-cta="program-booking"]').count() == 2
+        assert page.locator('[data-stream-banner]').count() == 1
+        assert page.locator('.stream-placeholder').count() == 1
         flow_order = page.locator("#direction-schedule, #trainers").evaluate_all("els => els.map(el => el.id)")
         assert flow_order == ["direction-schedule", "trainers"], f"Flow section order: {flow_order}"
         page.set_content(inline_page("ru/trainers/index.html"), wait_until="load")
         assert page.locator(".trainer-card").count() >= 3
+        page.set_content(inline_page("ru/studio/index.html"), wait_until="load")
+        assert page.locator(".overview-video").count() == 2
         page.set_content(inline_page("ru/rent/index.html"), wait_until="load")
+        assert page.locator(".overview-video").count() == 2
         page.locator('[data-cta="rental-detail-inquiry"]').click()
         assert page.locator("#booking-course").input_value() == "Аренда студии"
         page.locator("[data-dialog-close]").first.click()

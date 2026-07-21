@@ -116,6 +116,53 @@ def external_attrs(settings: dict) -> str:
     return ' target="_blank" rel="noopener"' if str(settings.get("booking_url", "")).strip() else ""
 
 
+def stream_url(settings: dict, uid: object, *, background: bool = False) -> str:
+    code = str(settings.get("cloudflare_stream_customer_code", "")).strip()
+    video_uid = str(uid or "").strip()
+    if not code or not video_uid:
+        return ""
+    base = f"https://customer-{code}.cloudflarestream.com/{video_uid}/iframe"
+    if background:
+        return base + "?autoplay=true&muted=true&loop=true&controls=false&preload=auto&letterboxColor=transparent"
+    return base + "?autoplay=true&preload=metadata&letterboxColor=%23050505"
+
+
+def stream_banner(data: dict, lang: str, item: dict) -> str:
+    t = data["translations"][lang]
+    settings = data["settings"]
+    video = item.get("video", {})
+    poster = str(video.get("poster") or item["image"])
+    desktop_url = stream_url(settings, video.get("uid_desktop"), background=True)
+    mobile_url = stream_url(settings, video.get("uid_mobile") or video.get("uid_desktop"), background=True)
+    configured = bool(desktop_url)
+    placeholder = "" if configured else f'<div class="stream-placeholder"><span>{esc(t["video_unavailable"])}</span><small>{esc(t["video_unavailable_text"])}</small></div>'
+    button = (
+        f'<button class="stream-toggle" type="button" data-stream-toggle aria-pressed="false" '
+        f'data-label-pause="{esc(t["video_pause"])}" data-label-resume="{esc(t["video_resume"])}" '
+        f'aria-label="{esc(t["video_pause"])}"><span aria-hidden="true">Ⅱ</span></button>'
+        if configured else ""
+    )
+    return f'''<div class="direction-page-media stream-banner{" is-configured" if configured else " is-placeholder"}" data-stream-banner data-stream-src-desktop="{esc(desktop_url)}" data-stream-src-mobile="{esc(mobile_url)}"><img class="stream-poster" src="{esc(poster)}" alt="{esc(loc(item["title"],lang))}" width="1080" height="1350"><div class="stream-frame" data-stream-frame></div><div class="stream-shade"></div><div class="stream-code"><small>{esc(t["direction_video_label"])}</small><strong>{esc(item["code"])}</strong></div>{placeholder}{button}</div>'''
+
+
+def studio_video_section(data: dict, lang: str) -> str:
+    t = data["translations"][lang]
+    settings = data["settings"]
+    cards: list[str] = []
+    for video in data.get("studio_videos", []):
+        url = stream_url(settings, video.get("uid"), background=False)
+        configured = bool(url)
+        placeholder = "" if configured else f'<div class="overview-video-placeholder"><span>{esc(t["video_unavailable"])}</span><small>{esc(t["video_unavailable_text"])}</small></div>'
+        play = (
+            f'<button class="overview-video-play" type="button" data-stream-play aria-label="{esc(t["video_play"])}"><span aria-hidden="true">▶</span><b>{esc(t["video_play"])}</b></button>'
+            if configured else ""
+        )
+        cards.append(f'''<article class="overview-video{" is-configured" if configured else " is-placeholder"}" data-stream-overview data-stream-src="{esc(url)}"><div class="overview-video-stage"><img src="{esc(video["poster"])}" alt="" width="1280" height="720" loading="lazy"><div class="stream-frame" data-stream-frame></div><div class="overview-video-shade"></div>{placeholder}{play}</div><div class="overview-video-copy"><h3>{esc(loc(video["title"],lang))}</h3><p>{esc(loc(video["text"],lang))}</p><small>{esc(t["video_external_notice"])}</small></div></article>''')
+    if not cards:
+        return ""
+    return f'''<section class="section studio-video-section" id="studio-videos"><div class="container"><div class="section-heading"><div><p class="kicker">{esc(t["studio_video_kicker"])}</p><h2 class="h2">{esc(t["studio_video_title"])}</h2></div><p class="lede">{esc(t["studio_video_text"])}</p></div><div class="overview-video-grid">{"".join(cards)}</div></div></section>'''
+
+
 def alternate_path(path: str, target_lang: str) -> str:
     parts = path.split("/")
     if len(parts) > 1 and parts[1] in LANGS:
@@ -435,7 +482,7 @@ def direction_page(data: dict, lang: str, slug: str) -> str:
     benefits = "".join(f'<li>{esc(value)}</li>' for value in item["benefits"][lang])
     title_key = "dance_page_title" if slug == "dance" else "flow_page_title"
     hero = f'''
-<section class="direction-page-hero direction-{esc(slug)}"><div class="container direction-page-grid"><div class="direction-page-copy"><p class="kicker gold">{esc(item["code"])}</p><h1 class="display">{esc(t[title_key])}</h1><p class="lede">{esc(loc(item["summary"],lang))}</p><div class="hero-actions"><a class="button button-gold" href="#programs">{esc(t["programs_label"])}</a><a class="button button-ghost" href="#direction-schedule">{esc(t["direction_schedule"])}</a></div></div><div class="direction-page-image"><img src="{esc(item["image"])}" alt="{esc(loc(item["title"],lang))}" width="900" height="1050"><span>{esc(item["code"])}</span></div></div></section>'''
+<section class="direction-page-hero direction-{esc(slug)}"><div class="container direction-page-grid"><div class="direction-page-copy"><p class="kicker gold">{esc(item["code"])}</p><h1 class="display">{esc(t[title_key])}</h1><p class="lede">{esc(loc(item["summary"],lang))}</p><div class="hero-actions"><a class="button button-gold" href="#programs">{esc(t["programs_label"])}</a><a class="button button-ghost" href="#direction-schedule">{esc(t["direction_schedule"])}</a></div></div>{stream_banner(data, lang, item)}</div></section>'''
     program_section = f'''<section class="section" id="programs"><div class="container"><div class="section-heading"><div><p class="kicker">{esc(t["programs_label"])}</p><h2 class="h2">{esc(loc(item["tagline"],lang))}</h2></div><p class="lede">{esc(loc(item["summary"],lang))}</p></div><div class="program-grid">{programs}</div></div></section>'''
     benefit_section = f'''<section class="benefit-section"><div class="container benefit-grid"><h2>{esc(t["direction_benefits"])}</h2><ul>{benefits}</ul></div></section>'''
     schedule = f'''<section class="section section-dark" id="direction-schedule"><div class="container"><div class="section-heading"><div><p class="kicker gold">{esc(t["schedule_kicker"])}</p><h2 class="h2">{esc(t["direction_schedule"])}</h2></div><p class="lede">{esc(t["schedule_text"])}</p></div>{schedule_component(data,lang,preset_direction=slug)}</div></section>'''
@@ -455,7 +502,7 @@ def studio_page(data: dict, lang: str) -> str:
     features = "".join(f'<div class="feature">{esc(item)}</div>' for item in t["studio_features"])
     founder = f'''<section class="page-content" id="founder"><div class="container founder-grid"><div class="founder-image"><img src="{esc(f["image"])}" alt="" width="800" height="1000"></div><div class="founder-copy"><p class="kicker">{esc(t["founder_kicker"])}</p><p class="founder-role">{esc(loc(f["role"],lang))}</p><h2 class="h2">{esc(loc(f["title"],lang))}</h2><p class="lede">{esc(loc(f["text"],lang))}</p></div></div></section>'''
     gallery = f'''<section class="section studio-page-gallery"><div class="container"><div class="studio-grid"><div class="studio-photo studio-photo-main"><img src="{esc(s["studio_image"])}" alt="" width="1200" height="820"></div><div class="studio-photo"><img src="{esc(s["flow_image"])}" alt="" width="1200" height="900"></div><div class="studio-brand"><img src="{esc(s["logo_primary"])}" alt="{esc(s["brand"])}" width="600" height="600"></div></div><div class="feature-strip">{features}</div><div class="contact-card"><div><p class="kicker gold">{esc(s["city"])}</p><h2 class="h3">{esc(s["brand"])}</h2><p>{esc(s["address"])}</p></div><div><a class="button button-gold" href="mailto:{esc(s["contact_email"])}">{esc(s["contact_email"])}</a></div></div></div></section>'''
-    body = page_hero(t["studio_kicker"], t["studio_page_title"], t["studio_text"], "LESCH") + founder + trainers_section(data, lang) + gallery + rental_section(data, lang) + cta_section(data, lang)
+    body = page_hero(t["studio_kicker"], t["studio_page_title"], t["studio_text"], "LESCH") + studio_video_section(data, lang) + founder + trainers_section(data, lang) + gallery + rental_section(data, lang) + cta_section(data, lang)
     return layout(data, lang, "studio", t["studio_page_title"], t["studio_text"], body, page_url(lang,"studio"), s["studio_image"])
 
 def trainers_page(data: dict, lang: str) -> str:
@@ -468,7 +515,7 @@ def rental_page(data: dict, lang: str) -> str:
     t = data["translations"][lang]
     faqs = "".join(f'<details class="faq"><summary>{esc(item["q"])}</summary><p>{esc(item["a"])}</p></details>' for item in t["rental_faq"])
     faq = f'''<section class="section faq-section"><div class="container faq-grid"><div><p class="kicker">{esc(t["rent_kicker"])}</p><h2 class="h2">{esc(t["rental_faq_title"])}</h2></div><div class="faq-list">{faqs}</div></div></section>'''
-    body = page_hero(t["rent_kicker"], t["rent_page_title"], t["rent_page_text"], "RENT") + rental_section(data, lang, detailed=True) + faq + cta_section(data, lang)
+    body = page_hero(t["rent_kicker"], t["rent_page_title"], t["rent_page_text"], "RENT") + rental_section(data, lang, detailed=True) + studio_video_section(data, lang) + faq + cta_section(data, lang)
     return layout(data, lang, "rent", t["rent_page_title"], t["rent_page_text"], body, page_url(lang,"rent"), data["settings"]["rental_image"])
 
 
@@ -480,7 +527,7 @@ def legal_page(data: dict, lang: str, kind: str) -> str:
     if kind == "imprint":
         content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>{esc(s["legal_name"])}</h2><p>{esc(s["address"])}</p><p>E-Mail: {esc(s["contact_email"])}<br>Telefon: {esc(s["phone"])}</p><h2>Vertretung</h2><p>{esc(s["legal_representative"])}</p><h2>Steuerangaben</h2><p>{esc(s["legal_tax_id"])}</p>'''
     elif kind == "privacy":
-        content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>Verantwortliche Stelle</h2><p>{esc(s["legal_name"])}<br>{esc(s["address"])}<br>{esc(s["contact_email"])}</p><h2>Hosting</h2><p>Die Website wird auf einem selbst verwalteten Server in der Europäischen Union bereitgestellt. Anbieter, AVV, Log-Speicherdauer und technische Schutzmaßnahmen müssen vor dem Livegang konkret ergänzt werden.</p><h2>Kontakt und Buchungsanfragen</h2><p>Das lokale Anfrageformular speichert keine Daten auf dem Webserver. Es öffnet das E-Mail-Programm der Nutzerin. Nach Anbindung von pretix und Zahlungsdienstleistern müssen deren Verarbeitung, Rechtsgrundlage und Löschfristen ergänzt werden.</p><h2>Gesundheitsdaten</h2><p>Über die Website werden keine Gesundheitsangaben erhoben. Formulierungen und Prozesse müssen dieses Prinzip auch nach der Buchungsintegration beibehalten.</p>'''
+        content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>Verantwortliche Stelle</h2><p>{esc(s["legal_name"])}<br>{esc(s["address"])}<br>{esc(s["contact_email"])}</p><h2>Hosting</h2><p>Die Website wird auf einem selbst verwalteten Server in der Europäischen Union bereitgestellt. Anbieter, AVV, Log-Speicherdauer und technische Schutzmaßnahmen müssen vor dem Livegang konkret ergänzt werden.</p><h2>Kontakt und Buchungsanfragen</h2><p>Das lokale Anfrageformular speichert keine Daten auf dem Webserver. Es öffnet das E-Mail-Programm der Nutzerin. Nach Anbindung von pretix und Zahlungsdienstleistern müssen deren Verarbeitung, Rechtsgrundlage und Löschfristen ergänzt werden.</p><h2>Videos</h2><p>Kurze Hintergrundvideos und ausführliche Studiofilme können über Cloudflare Stream bereitgestellt werden. Vor dem Livegang müssen Anbieterangaben, Rechtsgrundlage, Datenübermittlung, Auftragsverarbeitung und Speicherdauer rechtlich geprüft und konkret beschrieben werden. Ausführliche Studiofilme werden erst nach einem Klick geladen.</p><h2>Gesundheitsdaten</h2><p>Über die Website werden keine Gesundheitsangaben erhoben. Formulierungen und Prozesse müssen dieses Prinzip auch nach der Buchungsintegration beibehalten.</p>'''
     else:
         content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>Buchung und Zahlung</h2><p>Preise, Gültigkeit von Karten, Stornierungsfristen, Rückerstattungen und Regeln für Nichterscheinen müssen vom Betreiber festgelegt und rechtlich geprüft werden.</p><h2>Teilnahme</h2><p>Teilnehmerinnen prüfen eigenverantwortlich, ob sie an einem Kurs teilnehmen können. Auf dieser Website werden keine Gesundheitsangaben erhoben.</p><h2>Haftung und Hausordnung</h2><p>Die endgültigen Regelungen müssen zur tatsächlichen Studioorganisation passen und vor dem Livegang ergänzt werden.</p>'''
     body = page_hero(t["footer_legal"], title, t["legal_placeholder"], "LEGAL") + f'<section class="page-content"><div class="container"><article class="legal-card">{content}</article></div></section>'

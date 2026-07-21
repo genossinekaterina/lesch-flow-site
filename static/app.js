@@ -93,4 +93,102 @@
   document.querySelectorAll('.mobile-menu a').forEach((link) => {
     link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
   });
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const makeStreamFrame = (src, title, background = false) => {
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = title;
+    iframe.loading = background ? 'eager' : 'lazy';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.setAttribute('frameborder', '0');
+    if (!background) iframe.setAttribute('allowfullscreen', 'true');
+    return iframe;
+  };
+
+  document.querySelectorAll('[data-stream-banner]').forEach((banner) => {
+    const frameHost = banner.querySelector('[data-stream-frame]');
+    const toggle = banner.querySelector('[data-stream-toggle]');
+    if (!(frameHost instanceof HTMLElement)) return;
+
+    const pickSource = () => {
+      const mobile = window.matchMedia('(max-width: 720px)').matches;
+      return (mobile ? banner.dataset.streamSrcMobile : banner.dataset.streamSrcDesktop) || banner.dataset.streamSrcDesktop || '';
+    };
+    let manuallyPaused = reducedMotion.matches;
+    let activeSource = '';
+
+    const updateToggle = (playing) => {
+      if (!(toggle instanceof HTMLButtonElement)) return;
+      const label = playing ? toggle.dataset.labelPause : toggle.dataset.labelResume;
+      toggle.setAttribute('aria-label', label || '');
+      toggle.setAttribute('aria-pressed', String(!playing));
+      const icon = toggle.querySelector('span');
+      if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
+    };
+
+    const stop = () => {
+      frameHost.replaceChildren();
+      activeSource = '';
+      banner.classList.remove('is-playing');
+      updateToggle(false);
+    };
+
+    const start = () => {
+      const src = pickSource();
+      if (!src || document.hidden || manuallyPaused) return;
+      if (activeSource === src && frameHost.querySelector('iframe')) return;
+      frameHost.replaceChildren(makeStreamFrame(src, `${document.title} – video`, true));
+      activeSource = src;
+      banner.classList.add('is-playing');
+      updateToggle(true);
+    };
+
+    if (toggle instanceof HTMLButtonElement) {
+      toggle.addEventListener('click', () => {
+        const playing = Boolean(frameHost.querySelector('iframe'));
+        manuallyPaused = playing;
+        if (playing) stop();
+        else {
+          manuallyPaused = false;
+          start();
+        }
+      });
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (!manuallyPaused && activeSource && activeSource !== pickSource()) {
+        stop();
+        start();
+      }
+    });
+    resizeObserver.observe(document.documentElement);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else if (!manuallyPaused) start();
+    });
+    reducedMotion.addEventListener?.('change', (event) => {
+      manuallyPaused = event.matches;
+      if (event.matches) stop();
+      else start();
+    });
+
+    updateToggle(false);
+    start();
+  });
+
+  document.querySelectorAll('[data-stream-overview]').forEach((card) => {
+    const frameHost = card.querySelector('[data-stream-frame]');
+    const play = card.querySelector('[data-stream-play]');
+    if (!(frameHost instanceof HTMLElement) || !(play instanceof HTMLButtonElement)) return;
+    play.addEventListener('click', () => {
+      const src = card.dataset.streamSrc || '';
+      if (!src) return;
+      frameHost.replaceChildren(makeStreamFrame(src, card.querySelector('h3')?.textContent || document.title));
+      card.classList.add('is-playing');
+      play.hidden = true;
+    });
+  });
 })();

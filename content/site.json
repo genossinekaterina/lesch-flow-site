@@ -22,7 +22,8 @@
     "legal_tax_id": "[Steuernummer / USt-IdNr., если есть]",
     "rental_image": "/media/studio-room.webp",
     "rental_detail_image": "/media/flow-tools.webp",
-    "logo_footer": "/media/footer-logo.png"
+    "logo_footer": "/media/footer-logo.png",
+    "cloudflare_stream_customer_code": ""
   },
   "directions": [
     {
@@ -99,7 +100,12 @@
             "ru": "Спокойное знакомство с ритмом, координацией и базовыми движениями."
           }
         }
-      ]
+      ],
+      "video": {
+        "uid_desktop": "",
+        "uid_mobile": "",
+        "poster": "/media/direction-dance.webp"
+      }
     },
     {
       "slug": "flow",
@@ -160,7 +166,12 @@
             "ru": "Мобилизация, мягкое укрепление и осознанная работа с осанкой для повседневной жизни."
           }
         }
-      ]
+      ],
+      "video": {
+        "uid_desktop": "",
+        "uid_mobile": "",
+        "poster": "/media/direction-flow.webp"
+      }
     }
   ],
   "schedule": [
@@ -494,7 +505,17 @@
           "q": "Welche Angaben werden benötigt?",
           "a": "Gewünschter Zeitraum, Personenzahl, Art der Nutzung und besondere Anforderungen an Raum oder Ausstattung."
         }
-      ]
+      ],
+      "video_play": "Video abspielen",
+      "video_pause": "Bewegung pausieren",
+      "video_resume": "Bewegung fortsetzen",
+      "video_unavailable": "Video wird vorbereitet",
+      "video_unavailable_text": "Nach dem Upload in Cloudflare Stream erscheint hier der fertige Film.",
+      "direction_video_label": "Motion Preview",
+      "studio_video_kicker": "Studio in Bewegung",
+      "studio_video_title": "Erlebe den Raum vor deinem Besuch",
+      "studio_video_text": "Ausführliche Videos zeigen Atmosphäre, Spiegel, Licht und mögliche Setups für Kurse, Workshops und Content.",
+      "video_external_notice": "Das Video wird erst nach dem Klick von Cloudflare Stream geladen."
     },
     "ru": {
       "locale": "ru-RU",
@@ -647,7 +668,17 @@
           "q": "Какие данные нужны для запроса?",
           "a": "Желаемый период, количество людей, формат использования и особые требования к залу или инвентарю."
         }
-      ]
+      ],
+      "video_play": "Воспроизвести видео",
+      "video_pause": "Остановить движение",
+      "video_resume": "Продолжить движение",
+      "video_unavailable": "Видео готовится",
+      "video_unavailable_text": "После загрузки в Cloudflare Stream здесь появится готовый ролик.",
+      "direction_video_label": "Живой фрагмент",
+      "studio_video_kicker": "Студия в движении",
+      "studio_video_title": "Посмотрите пространство до визита",
+      "studio_video_text": "Подробные ролики показывают атмосферу, зеркала, свет и варианты подготовки зала для занятий, воркшопов и съёмок.",
+      "video_external_notice": "Видео загружается с Cloudflare Stream только после нажатия."
     }
   },
   "trainers": [
@@ -744,5 +775,33 @@
       "de": "Preis, Mindestdauer, Personenzahl und Nutzungsart werden vor der Bestätigung abgestimmt.",
       "ru": "Цена, минимальное время, количество участников и формат использования согласуются до подтверждения."
     }
-  }
+  },
+  "studio_videos": [
+    {
+      "id": "studio-tour",
+      "uid": "",
+      "poster": "/media/studio-room.webp",
+      "title": {
+        "de": "Videorundgang durch das Studio",
+        "ru": "Видеообзор студии"
+      },
+      "text": {
+        "de": "Raumgefühl, Spiegel, Licht und Ausstattung in einem ausführlichen Rundgang.",
+        "ru": "Пространство, зеркала, свет и оснащение в подробном видеообзоре."
+      }
+    },
+    {
+      "id": "rental-setup",
+      "uid": "",
+      "poster": "/media/flow-tools.webp",
+      "title": {
+        "de": "Studio für dein Format",
+        "ru": "Студия для вашего формата"
+      },
+      "text": {
+        "de": "Ein längerer Einblick in mögliche Setups für Training, Content und Workshops.",
+        "ru": "Подробный обзор вариантов подготовки зала для тренировок, съёмок и воркшопов."
+      }
+    }
+  ]
 }

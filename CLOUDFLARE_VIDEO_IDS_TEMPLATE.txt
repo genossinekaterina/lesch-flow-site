@@ -1,0 +1,14 @@
+CLOUDFLARE STREAM — LESCH FLOW
+
+Customer code:
+
+Dance desktop UID:
+Dance mobile UID (optional):
+
+Flow desktop UID:
+Flow mobile UID (optional):
+
+Studio tour UID:
+Rental setup UID:
+
+Never paste API Token, Global API Key, passwords or billing data into GitHub.
