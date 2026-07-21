@@ -2,7 +2,7 @@
   "settings": {
     "brand": "Lesch Flow",
     "city": "[Город]",
-    "domain": "http://leschflow.de/",
+    "domain": "https://leschflow.de",
     "indexable": false,
     "contact_email": "hello@example.com",
     "phone": "+49 000 0000000",
