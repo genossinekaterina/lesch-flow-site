@@ -2,7 +2,7 @@
   "settings": {
     "brand": "Lesch Flow",
     "city": "[Город]",
-    "domain": "https://example.com",
+    "domain": "http://leschflow.de/",
     "indexable": false,
     "contact_email": "hello@example.com",
     "phone": "+49 000 0000000",
@@ -24,7 +24,7 @@
     "rental_detail_image": "/media/flow-tools.webp",
     "logo_footer": "/media/footer-logo.png",
     "cloudflare_stream_customer_code": "",
-    "google_apps_script_url": ""
+    "google_apps_script_url": "https://script.google.com/macros/s/AKfycbw_ldBKGy73J95EgL-nXqNZgLHt4NSi4y3Kjgzt9kK3PyA1sVQ0wExTHUBO_gOUIaeuyg/exec"
   },
   "directions": [
     {
