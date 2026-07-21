@@ -23,7 +23,8 @@
     "rental_image": "/media/studio-room.webp",
     "rental_detail_image": "/media/flow-tools.webp",
     "logo_footer": "/media/footer-logo.png",
-    "cloudflare_stream_customer_code": ""
+    "cloudflare_stream_customer_code": "",
+    "google_apps_script_url": ""
   },
   "directions": [
     {
@@ -450,7 +451,7 @@
       "imprint": "Impressum",
       "terms": "AGB",
       "dialog_title": "Anfrage senden",
-      "dialog_text": "Für Kurs- oder Mietanfragen wird eine Nachricht in deinem E-Mail-Programm vorbereitet. Auf der Website werden keine Formulardaten gespeichert.",
+      "dialog_text": "Für Kurs- oder Mietanfragen wird eine Nachricht in deinem E-Mail-Programm vorbereitet.",
       "field_name": "Name",
       "field_email": "E-Mail",
       "field_course": "Kurs / Termin",
@@ -515,7 +516,19 @@
       "studio_video_kicker": "Studio in Bewegung",
       "studio_video_title": "Erlebe den Raum vor deinem Besuch",
       "studio_video_text": "Ausführliche Videos zeigen Atmosphäre, Spiegel, Licht und mögliche Setups für Kurse, Workshops und Content.",
-      "video_external_notice": "Das Video wird erst nach dem Klick von Cloudflare Stream geladen."
+      "video_external_notice": "Das Video wird erst nach dem Klick von Cloudflare Stream geladen.",
+      "dialog_text_online": "Deine Anfrage wird sicher übermittelt, in der Buchungsliste gespeichert und per E-Mail bestätigt.",
+      "dialog_text_offline": "Für Kurs- oder Mietanfragen wird eine Nachricht in deinem E-Mail-Programm vorbereitet.",
+      "field_phone": "Telefon (optional)",
+      "privacy_consent": "Ich stimme der Verarbeitung meiner Angaben für diese Anfrage gemäß der",
+      "send_request_online": "Anfrage senden",
+      "send_request_offline": "E-Mail vorbereiten",
+      "booking_sending": "Wird gesendet…",
+      "booking_success": "Anfrage gesendet. Deine Nummer:",
+      "booking_duplicate": "Diese Anfrage wurde bereits gespeichert. Deine Nummer:",
+      "booking_error": "Die Anfrage konnte nicht bestätigt werden. Bitte prüfe die Verbindung und versuche es erneut.",
+      "booking_privacy_error": "Bitte bestätige die Datenschutzerklärung.",
+      "schedule_loading": "Aktueller Kursplan wird geladen…"
     },
     "ru": {
       "locale": "ru-RU",
@@ -613,7 +626,7 @@
       "imprint": "Импрессум",
       "terms": "Условия",
       "dialog_title": "Отправить запрос",
-      "dialog_text": "Для записи на занятие или аренды будет подготовлено письмо в почтовой программе. Данные формы не сохраняются на сайте.",
+      "dialog_text": "Для записи или аренды будет подготовлено письмо в вашей почтовой программе.",
       "field_name": "Имя",
       "field_email": "Email",
       "field_course": "Занятие / время",
@@ -678,7 +691,19 @@
       "studio_video_kicker": "Студия в движении",
       "studio_video_title": "Посмотрите пространство до визита",
       "studio_video_text": "Подробные ролики показывают атмосферу, зеркала, свет и варианты подготовки зала для занятий, воркшопов и съёмок.",
-      "video_external_notice": "Видео загружается с Cloudflare Stream только после нажатия."
+      "video_external_notice": "Видео загружается с Cloudflare Stream только после нажатия.",
+      "dialog_text_online": "Заявка будет безопасно отправлена, сохранена в таблице записи и подтверждена по email.",
+      "dialog_text_offline": "Для записи или аренды будет подготовлено письмо в вашей почтовой программе.",
+      "field_phone": "Телефон (необязательно)",
+      "privacy_consent": "Я согласен(на) на обработку данных для этой заявки согласно",
+      "send_request_online": "Отправить заявку",
+      "send_request_offline": "Подготовить письмо",
+      "booking_sending": "Отправляем…",
+      "booking_success": "Заявка отправлена. Ваш номер:",
+      "booking_duplicate": "Такая заявка уже сохранена. Ваш номер:",
+      "booking_error": "Не удалось подтвердить отправку. Проверьте соединение и попробуйте ещё раз.",
+      "booking_privacy_error": "Подтвердите согласие с политикой конфиденциальности.",
+      "schedule_loading": "Загружаем актуальное расписание…"
     }
   },
   "trainers": [

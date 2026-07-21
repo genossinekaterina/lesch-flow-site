@@ -95,9 +95,21 @@ def page_url(lang: str, page: str = "") -> str:
     return f"/{lang}/" if not page else f"/{lang}/{page}/"
 
 
-def booking_attrs(settings: dict, course: str = "") -> str:
+def booking_attrs(
+    settings: dict,
+    course: str = "",
+    class_id: str = "",
+    class_date: str = "",
+    class_time: str = "",
+) -> str:
     url = str(settings.get("booking_url", "")).strip()
-    parts = ["data-booking-trigger", f'data-course="{esc(course)}"']
+    parts = [
+        "data-booking-trigger",
+        f'data-course="{esc(course)}"',
+        f'data-class-id="{esc(class_id)}"',
+        f'data-class-date="{esc(class_date)}"',
+        f'data-class-time="{esc(class_time)}"',
+    ]
     if url:
         parts.append(f'data-booking-url="{esc(url)}"')
     return " ".join(parts)
@@ -259,19 +271,32 @@ def footer(data: dict, lang: str) -> str:
 def booking_dialog(data: dict, lang: str) -> str:
     t = data["translations"][lang]
     s = data["settings"]
+    endpoint = str(s.get("google_apps_script_url", "")).strip()
+    backend_enabled = bool(endpoint)
+    dialog_text = t["dialog_text_online"] if backend_enabled else t["dialog_text_offline"]
+    send_label = t["send_request_online"] if backend_enabled else t["send_request_offline"]
     return f'''
 <dialog id="booking-dialog" aria-labelledby="booking-dialog-title">
   <div class="dialog-inner">
     <div class="dialog-head"><h2 id="booking-dialog-title">{esc(t["dialog_title"])}</h2><button class="close-button" type="button" data-dialog-close aria-label="{esc(t["close"])}">×</button></div>
-    <p class="dialog-text">{esc(t["dialog_text"])}</p>
-    <form data-email="{esc(s["contact_email"])}" data-brand="{esc(s["brand"])}">
+    <p class="dialog-text">{esc(dialog_text)}</p>
+    <form data-booking-form data-email="{esc(s["contact_email"])}" data-brand="{esc(s["brand"])}" data-backend-endpoint="{esc(endpoint)}" data-message-sending="{esc(t["booking_sending"])}" data-message-success="{esc(t["booking_success"])}" data-message-duplicate="{esc(t["booking_duplicate"])}" data-message-error="{esc(t["booking_error"])}" data-message-privacy="{esc(t["booking_privacy_error"])}">
+      <input type="hidden" name="class_id">
+      <input type="hidden" name="class_title">
+      <input type="hidden" name="class_date">
+      <input type="hidden" name="class_time">
+      <input type="hidden" name="form_started_at">
       <div class="form-grid">
-        <div class="field"><label for="booking-name">{esc(t["field_name"])}</label><input id="booking-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="booking-name">{esc(t["field_name"])}</label><input id="booking-name" name="name" autocomplete="name" required minlength="2"></div>
         <div class="field"><label for="booking-email">{esc(t["field_email"])}</label><input id="booking-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field field-full"><label for="booking-phone">{esc(t["field_phone"])}</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel"></div>
         <div class="field field-full"><label for="booking-course">{esc(t["field_course"])}</label><input id="booking-course" name="course" required></div>
         <div class="field field-full"><label for="booking-message">{esc(t["field_message"])}</label><textarea id="booking-message" name="message" placeholder="{esc(t["field_message_placeholder"])}"></textarea></div>
+        <div class="field field-full booking-consent"><label><input name="privacy_accepted" type="checkbox" value="true" required><span>{esc(t["privacy_consent"])} <a href="{page_url(lang, "privacy")}" target="_blank" rel="noopener">{esc(t["privacy"])}</a>.</span></label></div>
+        <div class="booking-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       </div>
-      <div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-close>{esc(t["close"])}</button><button class="button" type="submit">{esc(t["send_request"])}</button></div>
+      <p class="booking-status" data-booking-status role="status" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-close>{esc(t["close"])}</button><button class="button" type="submit">{esc(send_label)}</button></div>
     </form>
   </div>
 </dialog>'''
@@ -322,7 +347,7 @@ def layout(data: dict, lang: str, current: str, title: str, description: str, bo
 def hero_section(data: dict, lang: str) -> str:
     t = data["translations"][lang]
     s = data["settings"]
-    booking_badge = t["hero_badge_3_online"] if str(s.get("booking_url", "")).strip() else t["hero_badge_3_offline"]
+    booking_badge = t["hero_badge_3_online"] if (str(s.get("booking_url", "")).strip() or str(s.get("google_apps_script_url", "")).strip()) else t["hero_badge_3_offline"]
     badges = "".join(f'<span class="badge">{esc(value)}</span>' for value in (t["hero_badge_1"], t["hero_badge_2"], booking_badge))
     return f'''
 <section class="hero">
@@ -373,11 +398,12 @@ def schedule_component(data: dict, lang: str, page: bool = False, preset_directi
         title = loc(item["title"], lang)
         spots_text = t["spot"] if item["spots"] == 1 else t["spots"]
         course = f'{title}, {t["days"][item["day"]]} {item["time"]}'
+        class_id = str(item.get("id") or f'{item.get("program", item["direction"])}-{item["day"]}-{item["time"].replace(":", "")}')
         rows.append(f'''
-<article class="schedule-row" data-day="{esc(item["day"])}" data-direction="{esc(item["direction"])}"><div class="schedule-time">{esc(item["time"])}</div><div class="schedule-main"><div class="schedule-label"><span>{esc(direction["code"])}</span><small>{esc(loc(item["level"],lang))}</small></div><h3>{esc(title)}</h3></div><p class="schedule-meta">{esc(item["duration"])} {esc(t["minutes"])}</p><div class="schedule-action"><div class="schedule-spots">{esc(item["spots"])} {esc(spots_text)}</div><a class="button button-small{' button-light' if not page else ' button-gold'}" href="{booking_href(s)}" {booking_attrs(s,course)}{external_attrs(s)}>{esc(t["reserve"])}</a></div></article>''')
+<article class="schedule-row" data-day="{esc(item["day"])}" data-direction="{esc(item["direction"])}"><div class="schedule-time">{esc(item["time"])}</div><div class="schedule-main"><div class="schedule-label"><span>{esc(direction["code"])}</span><small>{esc(loc(item["level"],lang))}</small></div><h3>{esc(title)}</h3></div><p class="schedule-meta">{esc(item["duration"])} {esc(t["minutes"])}</p><div class="schedule-action"><div class="schedule-spots">{esc(item["spots"])} {esc(spots_text)}</div><a class="button button-small{' button-light' if not page else ' button-gold'}" href="{booking_href(s)}" {booking_attrs(s, course, class_id, t["days"][item["day"]], item["time"])}{external_attrs(s)}>{esc(t["reserve"])}</a></div></article>''')
     wrapper_class = "page-schedule" if page else ""
     initial = preset_direction or "all"
-    return f'''<div class="{wrapper_class}" data-schedule data-initial-direction="{esc(initial)}"><div class="schedule-toolbar">{direction_chips}<div class="filter-row day-filters">{day_chips}</div></div><div class="schedule-list">{"".join(rows)}<p class="schedule-empty" data-schedule-empty hidden>{esc(t["empty_schedule"])}</p></div></div>'''
+    return f'''<div class="{wrapper_class}" data-schedule data-initial-direction="{esc(initial)}" data-schedule-loading-text="{esc(t["schedule_loading"])}"><div class="schedule-toolbar">{direction_chips}<div class="filter-row day-filters">{day_chips}</div></div><div class="schedule-list">{"".join(rows)}<p class="schedule-empty" data-schedule-empty hidden>{esc(t["empty_schedule"])}</p></div></div>'''
 
 
 def schedule_section(data: dict, lang: str) -> str:
@@ -527,7 +553,10 @@ def legal_page(data: dict, lang: str, kind: str) -> str:
     if kind == "imprint":
         content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>{esc(s["legal_name"])}</h2><p>{esc(s["address"])}</p><p>E-Mail: {esc(s["contact_email"])}<br>Telefon: {esc(s["phone"])}</p><h2>Vertretung</h2><p>{esc(s["legal_representative"])}</p><h2>Steuerangaben</h2><p>{esc(s["legal_tax_id"])}</p>'''
     elif kind == "privacy":
-        content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>Verantwortliche Stelle</h2><p>{esc(s["legal_name"])}<br>{esc(s["address"])}<br>{esc(s["contact_email"])}</p><h2>Hosting</h2><p>Die Website wird auf einem selbst verwalteten Server in der Europäischen Union bereitgestellt. Anbieter, AVV, Log-Speicherdauer und technische Schutzmaßnahmen müssen vor dem Livegang konkret ergänzt werden.</p><h2>Kontakt und Buchungsanfragen</h2><p>Das lokale Anfrageformular speichert keine Daten auf dem Webserver. Es öffnet das E-Mail-Programm der Nutzerin. Nach Anbindung von pretix und Zahlungsdienstleistern müssen deren Verarbeitung, Rechtsgrundlage und Löschfristen ergänzt werden.</p><h2>Videos</h2><p>Kurze Hintergrundvideos und ausführliche Studiofilme können über Cloudflare Stream bereitgestellt werden. Vor dem Livegang müssen Anbieterangaben, Rechtsgrundlage, Datenübermittlung, Auftragsverarbeitung und Speicherdauer rechtlich geprüft und konkret beschrieben werden. Ausführliche Studiofilme werden erst nach einem Klick geladen.</p><h2>Gesundheitsdaten</h2><p>Über die Website werden keine Gesundheitsangaben erhoben. Formulierungen und Prozesse müssen dieses Prinzip auch nach der Buchungsintegration beibehalten.</p>'''
+        if lang == "ru":
+            content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>Ответственное лицо</h2><p>{esc(s["legal_name"])}<br>{esc(s["address"])}<br>{esc(s["contact_email"])}</p><h2>Хостинг</h2><p>Сайт размещается на самостоятельно управляемом сервере в Европейском союзе. До запуска необходимо указать провайдера, сроки хранения логов и фактические меры защиты.</p><h2>Заявки на занятия и аренду</h2><p>При активированной онлайн-форме введённые имя, email, телефон, выбранное занятие и сообщение передаются через Google Apps Script и сохраняются в Google Sheets для обработки заявки. Через Brevo отправляется подтверждение клиенту и уведомление студии. До запуска необходимо юридически проверить договоры обработки данных, правовое основание, место обработки и срок удаления записей.</p><h2>Расписание</h2><p>Актуальное расписание может загружаться из Google Sheets через публичный endpoint Google Apps Script. В этом запросе не требуется передавать персональные данные.</p><h2>Видео</h2><p>Видео могут предоставляться через Cloudflare Stream. Сведения о провайдере, основании обработки и передаче данных должны соответствовать фактической настройке.</p><h2>Данные о здоровье</h2><p>Форма не предназначена для медицинских или иных чувствительных данных. Не указывайте сведения о здоровье в свободном сообщении.</p>'''
+        else:
+            content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>Verantwortliche Stelle</h2><p>{esc(s["legal_name"])}<br>{esc(s["address"])}<br>{esc(s["contact_email"])}</p><h2>Hosting</h2><p>Die Website wird auf einem selbst verwalteten Server in der Europäischen Union bereitgestellt. Anbieter, Log-Speicherdauer und tatsächliche Schutzmaßnahmen müssen vor dem Livegang konkret ergänzt werden.</p><h2>Kurs- und Mietanfragen</h2><p>Bei aktivierter Online-Anfrage werden Name, E-Mail-Adresse, optionale Telefonnummer, gewählter Termin und Nachricht über Google Apps Script übertragen und zur Bearbeitung in Google Sheets gespeichert. Brevo versendet die Bestätigung an die anfragende Person und eine Benachrichtigung an das Studio. Auftragsverarbeitung, Rechtsgrundlage, Verarbeitungsort und Löschfrist müssen vor dem Livegang rechtlich geprüft und konkret angegeben werden.</p><h2>Kursplan</h2><p>Der aktuelle Kursplan kann über einen öffentlichen Google-Apps-Script-Endpunkt aus Google Sheets geladen werden. Dafür müssen keine personenbezogenen Angaben übermittelt werden.</p><h2>Videos</h2><p>Videos können über Cloudflare Stream bereitgestellt werden. Anbieterangaben, Rechtsgrundlage und Datenübermittlung müssen der tatsächlichen Konfiguration entsprechen.</p><h2>Gesundheitsdaten</h2><p>Das Formular ist nicht für medizinische oder andere sensible Angaben vorgesehen. Bitte keine Gesundheitsdaten in das freie Nachrichtenfeld eintragen.</p>'''
     else:
         content = f'''<div class="legal-warning">{esc(t["legal_placeholder"])}</div><h2>Buchung und Zahlung</h2><p>Preise, Gültigkeit von Karten, Stornierungsfristen, Rückerstattungen und Regeln für Nichterscheinen müssen vom Betreiber festgelegt und rechtlich geprüft werden.</p><h2>Teilnahme</h2><p>Teilnehmerinnen prüfen eigenverantwortlich, ob sie an einem Kurs teilnehmen können. Auf dieser Website werden keine Gesundheitsangaben erhoben.</p><h2>Haftung und Hausordnung</h2><p>Die endgültigen Regelungen müssen zur tatsächlichen Studioorganisation passen und vor dem Livegang ergänzt werden.</p>'''
     body = page_hero(t["footer_legal"], title, t["legal_placeholder"], "LEGAL") + f'<section class="page-content"><div class="container"><article class="legal-card">{content}</article></div></section>'

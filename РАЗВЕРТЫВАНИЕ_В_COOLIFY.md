@@ -28,7 +28,7 @@
 - Port: `80`;
 - Base Directory: `/`.
 
-Дополнительные переменные окружения не требуются.
+Дополнительные переменные окружения не требуются. Секрет Brevo хранится только в Script Properties Google Apps Script и не передаётся в Coolify или GitHub.
 
 ## 4. Первый запуск
 
@@ -52,3 +52,13 @@
 В разделе Domains добавьте рабочий домен. Coolify автоматически запросит SSL-сертификат после правильной настройки DNS.
 
 До заполнения юридических данных и контактов используйте временный домен и оставьте `indexable: false`.
+
+
+## 6. Активация Google backend
+
+1. Настройте Google Sheet, Apps Script и Brevo по `GOOGLE_SHEETS_BREVO_SETUP_RU.md`.
+2. Вставьте URL Web App `/exec` в `settings.google_apps_script_url` файла `content/site.json`.
+3. Сделайте commit. Coolify пересоберёт статические страницы.
+4. Проверьте запись на `/ru/schedule/` и `/de/schedule/`, новую строку в `Bookings` и оба письма Brevo.
+
+Для отката достаточно снова оставить `google_apps_script_url` пустым: сайт вернётся к встроенному расписанию и email-сценарию.
