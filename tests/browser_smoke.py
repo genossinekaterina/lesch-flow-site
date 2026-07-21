@@ -96,24 +96,57 @@ def run() -> None:
         visible_directions = page.locator(".schedule-row:not([hidden])").evaluate_all("rows => [...rows].map(row => row.dataset.direction)")
         assert visible_directions and set(visible_directions) == {"flow"}
 
-        page.set_content(inline_page("ru/dance/index.html"), wait_until="load")
-        assert page.locator('[data-cta="program-booking"]').count() == 3
-        assert page.locator('[data-stream-banner]').count() == 1
-        assert page.locator('.stream-placeholder').count() == 1
-        dance_order = page.locator("#direction-schedule, #trainers").evaluate_all("els => els.map(el => el.id)")
-        assert dance_order == ["direction-schedule", "trainers"], f"Dance section order: {dance_order}"
-        page.set_content(inline_page("ru/flow/index.html"), wait_until="load")
-        assert page.locator('[data-cta="program-booking"]').count() == 2
-        assert page.locator('[data-stream-banner]').count() == 1
-        assert page.locator('.stream-placeholder').count() == 1
-        flow_order = page.locator("#direction-schedule, #trainers").evaluate_all("els => els.map(el => el.id)")
-        assert flow_order == ["direction-schedule", "trainers"], f"Flow section order: {flow_order}"
+        direction_metrics: dict[str, dict[str, float]] = {}
+        for lang in ("ru", "de"):
+            for direction, expected_programs in (("dance", 3), ("flow", 2)):
+                relative = f"{lang}/{direction}/index.html"
+                page.set_content(inline_page(relative), wait_until="load")
+                assert page.locator('[data-cta="program-booking"]').count() == expected_programs
+                assert page.locator('[data-stream-banner]').count() == 1
+                assert page.locator('.stream-placeholder').count() == 1
+                direction_order = page.locator("#direction-schedule, #trainers").evaluate_all("els => els.map(el => el.id)")
+                assert direction_order == ["direction-schedule", "trainers"], f"{relative}: section order {direction_order}"
+                metrics = page.evaluate("""() => {
+                  const box = selector => {
+                    const r = document.querySelector(selector).getBoundingClientRect();
+                    return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};
+                  };
+                  return {
+                    copy: box('.direction-page-copy'),
+                    media: box('.direction-page-media'),
+                    title: box('.direction-page-copy .display')
+                  };
+                }""")
+                assert abs(metrics["copy"]["height"] - metrics["media"]["height"]) <= 1, f"{relative}: hero heights differ {metrics}"
+                assert abs(metrics["copy"]["y"] - metrics["media"]["y"]) <= 1, f"{relative}: hero tops differ {metrics}"
+                assert metrics["title"]["right"] <= metrics["copy"]["right"] - 20, f"{relative}: title escapes copy card {metrics}"
+                assert metrics["copy"]["right"] <= metrics["media"]["x"] + 1, f"{relative}: direction cards overlap {metrics}"
+                direction_metrics[f"{lang}-{direction}"] = {
+                    "copy_width": metrics["copy"]["width"],
+                    "media_width": metrics["media"]["width"],
+                    "height": metrics["copy"]["height"],
+                }
+        for lang in ("ru", "de"):
+            dance = direction_metrics[f"{lang}-dance"]
+            flow = direction_metrics[f"{lang}-flow"]
+            for key in ("copy_width", "media_width", "height"):
+                assert abs(dance[key] - flow[key]) <= 1, f"{lang}: Dance/Flow hero mismatch in {key}: {dance} vs {flow}"
         page.set_content(inline_page("ru/trainers/index.html"), wait_until="load")
         assert page.locator(".trainer-card").count() >= 3
         page.set_content(inline_page("ru/studio/index.html"), wait_until="load")
         assert page.locator(".overview-video").count() == 2
         page.set_content(inline_page("ru/rent/index.html"), wait_until="load")
         assert page.locator(".overview-video").count() == 2
+        assert page.locator(".rental-detail-photo").count() == 2
+        rental_photos = page.locator(".rental-detail-photo").evaluate_all("""els => els.map(el => {
+          const r = el.getBoundingClientRect();
+          return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+        })""")
+        first, second = rental_photos
+        horizontal_gap = second["left"] - first["right"]
+        vertical_gap = second["top"] - first["bottom"]
+        assert horizontal_gap >= -1 or vertical_gap >= -1, f"Rental photos overlap: {rental_photos}"
+        assert first["width"] > 100 and second["width"] > 100, f"Rental photos collapsed: {rental_photos}"
         page.locator('[data-cta="rental-detail-inquiry"]').click()
         assert page.locator("#booking-course").input_value() == "Аренда студии"
         page.locator("[data-dialog-close]").first.click()

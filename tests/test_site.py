@@ -104,8 +104,13 @@ def main() -> None:
                 failures.append(f"{rel}: legacy static direction hero still rendered")
         if rel.endswith("trainers/index.html") and parser.classes.count("trainer-card") < 3:
             failures.append(f"{rel}: trainer page does not render 3 profiles")
-        if rel.endswith("rent/index.html") and "rental-detail-grid" not in parser.classes:
-            failures.append(f"{rel}: rental detail layout missing")
+        if rel.endswith("rent/index.html"):
+            if "rental-detail-grid" not in parser.classes or "rental-detail-gallery" not in parser.classes:
+                failures.append(f"{rel}: rental detail layout missing")
+            if parser.classes.count("rental-detail-photo") != 2:
+                failures.append(f"{rel}: rental detail must render two separate photos")
+            if "rental-inset" in parser.classes:
+                failures.append(f"{rel}: rental photos must not overlap")
         if rel.endswith(("studio/index.html", "rent/index.html")):
             if parser.classes.count("overview-video") < 2:
                 failures.append(f"{rel}: studio overview videos missing")
