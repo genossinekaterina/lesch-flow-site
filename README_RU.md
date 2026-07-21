@@ -84,8 +84,3 @@ python tests/browser_smoke.py
 ## Видео — версия v6
 
 Страницы Dance и Flow поддерживают короткие фоновые ролики Cloudflare Stream. Страницы Studio и Studio Rental поддерживают длинные обзорные видео, загружаемые после нажатия. Настройка описана в `ВИДЕО_CLOUDFLARE_STREAM.md`.
-
-
-## Видео v7
-
-Короткие фоновые ролики Dance/Flow используют HTML5 video и Cloudflare R2. Длинные обзоры Studio/Rental используют Cloudflare Stream. Подробности: `ВИДЕО_АРХИТЕКТУРА_V7.md`, `КАК_ПОДГОТОВИТЬ_ВИДЕО.md`, `ВИДЕО_CLOUDFLARE_R2.md`.

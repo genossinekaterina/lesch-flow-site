@@ -127,26 +127,22 @@ def stream_url(settings: dict, uid: object, *, background: bool = False) -> str:
     return base + "?autoplay=true&preload=metadata&letterboxColor=%23050505"
 
 
-def loop_video_banner(data: dict, lang: str, item: dict) -> str:
+def stream_banner(data: dict, lang: str, item: dict) -> str:
     t = data["translations"][lang]
-    video = item.get("loop_video") or item.get("video") or {}
-    poster_desktop = str(video.get("poster_desktop") or video.get("poster") or item["image"])
-    poster_mobile = str(video.get("poster_mobile") or poster_desktop)
-    desktop_mp4 = str(video.get("mp4_desktop") or "").strip()
-    desktop_webm = str(video.get("webm_desktop") or "").strip()
-    mobile_mp4 = str(video.get("mp4_mobile") or desktop_mp4).strip()
-    mobile_webm = str(video.get("webm_mobile") or desktop_webm).strip()
-    configured = bool(desktop_mp4 or desktop_webm)
-    badge = "" if configured else f'<span class="loop-video-status">{esc(t["video_unavailable"])}</span>'
-    toggle = (
-        f'<button class="loop-video-toggle" type="button" data-loop-toggle aria-pressed="false" '
+    settings = data["settings"]
+    video = item.get("video", {})
+    poster = str(video.get("poster") or item["image"])
+    desktop_url = stream_url(settings, video.get("uid_desktop"), background=True)
+    mobile_url = stream_url(settings, video.get("uid_mobile") or video.get("uid_desktop"), background=True)
+    configured = bool(desktop_url)
+    placeholder = "" if configured else f'<div class="stream-placeholder"><span>{esc(t["video_unavailable"])}</span><small>{esc(t["video_unavailable_text"])}</small></div>'
+    button = (
+        f'<button class="stream-toggle" type="button" data-stream-toggle aria-pressed="false" '
         f'data-label-pause="{esc(t["video_pause"])}" data-label-resume="{esc(t["video_resume"])}" '
         f'aria-label="{esc(t["video_pause"])}"><span aria-hidden="true">Ⅱ</span></button>'
         if configured else ""
     )
-    title_key = "dance_page_title" if item["slug"] == "dance" else "flow_page_title"
-    state_class = " is-configured" if configured else " is-placeholder"
-    return f'''<div class="direction-cinematic{state_class}" data-loop-banner data-mp4-desktop="{esc(desktop_mp4)}" data-webm-desktop="{esc(desktop_webm)}" data-mp4-mobile="{esc(mobile_mp4)}" data-webm-mobile="{esc(mobile_webm)}"><picture class="direction-cinematic-poster"><source media="(max-width: 720px)" srcset="{esc(poster_mobile)}"><img src="{esc(poster_desktop)}" alt="{esc(loc(item["title"],lang))}" width="1920" height="1080"></picture><video class="direction-cinematic-video" data-loop-video muted loop playsinline preload="none" aria-hidden="true"></video><div class="direction-cinematic-shade"></div><div class="direction-cinematic-content"><p class="kicker gold">{esc(item["code"])}</p><h1 class="display">{esc(t[title_key])}</h1><p class="lede">{esc(loc(item["summary"],lang))}</p><div class="hero-actions"><a class="button button-gold" href="#programs">{esc(t["programs_label"])}</a><a class="button button-ghost" href="#direction-schedule">{esc(t["direction_schedule"])}</a></div></div><div class="direction-cinematic-meta"><span>{esc(t["direction_video_label"])}</span><strong>{esc(item["code"])}</strong></div>{badge}{toggle}</div>'''
+    return f'''<div class="direction-page-media stream-banner{" is-configured" if configured else " is-placeholder"}" data-stream-banner data-stream-src-desktop="{esc(desktop_url)}" data-stream-src-mobile="{esc(mobile_url)}"><img class="stream-poster" src="{esc(poster)}" alt="{esc(loc(item["title"],lang))}" width="1080" height="1350"><div class="stream-frame" data-stream-frame></div><div class="stream-shade"></div><div class="stream-code"><small>{esc(t["direction_video_label"])}</small><strong>{esc(item["code"])}</strong></div>{placeholder}{button}</div>'''
 
 
 def studio_video_section(data: dict, lang: str) -> str:
@@ -486,7 +482,7 @@ def direction_page(data: dict, lang: str, slug: str) -> str:
     benefits = "".join(f'<li>{esc(value)}</li>' for value in item["benefits"][lang])
     title_key = "dance_page_title" if slug == "dance" else "flow_page_title"
     hero = f'''
-<section class="direction-page-hero direction-{esc(slug)}"><div class="container">{loop_video_banner(data, lang, item)}</div></section>'''
+<section class="direction-page-hero direction-{esc(slug)}"><div class="container direction-page-grid"><div class="direction-page-copy"><p class="kicker gold">{esc(item["code"])}</p><h1 class="display">{esc(t[title_key])}</h1><p class="lede">{esc(loc(item["summary"],lang))}</p><div class="hero-actions"><a class="button button-gold" href="#programs">{esc(t["programs_label"])}</a><a class="button button-ghost" href="#direction-schedule">{esc(t["direction_schedule"])}</a></div></div>{stream_banner(data, lang, item)}</div></section>'''
     program_section = f'''<section class="section" id="programs"><div class="container"><div class="section-heading"><div><p class="kicker">{esc(t["programs_label"])}</p><h2 class="h2">{esc(loc(item["tagline"],lang))}</h2></div><p class="lede">{esc(loc(item["summary"],lang))}</p></div><div class="program-grid">{programs}</div></div></section>'''
     benefit_section = f'''<section class="benefit-section"><div class="container benefit-grid"><h2>{esc(t["direction_benefits"])}</h2><ul>{benefits}</ul></div></section>'''
     schedule = f'''<section class="section section-dark" id="direction-schedule"><div class="container"><div class="section-heading"><div><p class="kicker gold">{esc(t["schedule_kicker"])}</p><h2 class="h2">{esc(t["direction_schedule"])}</h2></div><p class="lede">{esc(t["schedule_text"])}</p></div>{schedule_component(data,lang,preset_direction=slug)}</div></section>'''

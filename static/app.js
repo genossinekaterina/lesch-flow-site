@@ -108,24 +108,17 @@
     return iframe;
   };
 
-  document.querySelectorAll('[data-loop-banner]').forEach((banner) => {
-    const video = banner.querySelector('[data-loop-video]');
-    const toggle = banner.querySelector('[data-loop-toggle]');
-    if (!(video instanceof HTMLVideoElement)) return;
+  document.querySelectorAll('[data-stream-banner]').forEach((banner) => {
+    const frameHost = banner.querySelector('[data-stream-frame]');
+    const toggle = banner.querySelector('[data-stream-toggle]');
+    if (!(frameHost instanceof HTMLElement)) return;
 
-    const mobileQuery = window.matchMedia('(max-width: 720px)');
-    const saveData = Boolean(navigator.connection?.saveData);
-    let manuallyPaused = reducedMotion.matches || saveData;
-    let visible = true;
-    let activeKey = '';
-
-    const pickSources = () => {
-      const mobile = mobileQuery.matches;
-      return {
-        webm: (mobile ? banner.dataset.webmMobile : banner.dataset.webmDesktop) || banner.dataset.webmDesktop || '',
-        mp4: (mobile ? banner.dataset.mp4Mobile : banner.dataset.mp4Desktop) || banner.dataset.mp4Desktop || '',
-      };
+    const pickSource = () => {
+      const mobile = window.matchMedia('(max-width: 720px)').matches;
+      return (mobile ? banner.dataset.streamSrcMobile : banner.dataset.streamSrcDesktop) || banner.dataset.streamSrcDesktop || '';
     };
+    let manuallyPaused = reducedMotion.matches;
+    let activeSource = '';
 
     const updateToggle = (playing) => {
       if (!(toggle instanceof HTMLButtonElement)) return;
@@ -136,81 +129,42 @@
       if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
     };
 
-    const loadSources = () => {
-      const sources = pickSources();
-      const key = `${sources.webm}|${sources.mp4}`;
-      if (!key.replace('|', '') || key === activeKey) return Boolean(activeKey);
-      video.pause();
-      video.replaceChildren();
-      if (sources.webm) {
-        const source = document.createElement('source');
-        source.src = sources.webm;
-        source.type = 'video/webm';
-        video.append(source);
-      }
-      if (sources.mp4) {
-        const source = document.createElement('source');
-        source.src = sources.mp4;
-        source.type = 'video/mp4';
-        video.append(source);
-      }
-      activeKey = key;
-      video.load();
-      return true;
-    };
-
     const stop = () => {
-      video.pause();
+      frameHost.replaceChildren();
+      activeSource = '';
       banner.classList.remove('is-playing');
       updateToggle(false);
     };
 
-    const start = async (force = false) => {
-      if (document.hidden || !visible || (manuallyPaused && !force) || !loadSources()) return;
-      try {
-        await video.play();
-      } catch {
-        banner.classList.remove('is-playing');
-        updateToggle(false);
-      }
-    };
-
-    video.addEventListener('playing', () => {
+    const start = () => {
+      const src = pickSource();
+      if (!src || document.hidden || manuallyPaused) return;
+      if (activeSource === src && frameHost.querySelector('iframe')) return;
+      frameHost.replaceChildren(makeStreamFrame(src, `${document.title} – video`, true));
+      activeSource = src;
       banner.classList.add('is-playing');
       updateToggle(true);
-    });
-    video.addEventListener('pause', () => {
-      banner.classList.remove('is-playing');
-      updateToggle(false);
-    });
-    video.addEventListener('error', stop);
+    };
 
     if (toggle instanceof HTMLButtonElement) {
       toggle.addEventListener('click', () => {
-        if (!video.paused) {
-          manuallyPaused = true;
-          stop();
-          return;
+        const playing = Boolean(frameHost.querySelector('iframe'));
+        manuallyPaused = playing;
+        if (playing) stop();
+        else {
+          manuallyPaused = false;
+          start();
         }
-        manuallyPaused = false;
-        start(true);
       });
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      visible = entries.some((entry) => entry.isIntersecting);
-      if (visible && !manuallyPaused) start();
-      else if (!visible) stop();
-    }, { rootMargin: '180px 0px', threshold: 0.08 });
-    observer.observe(banner);
-
-    const switchSource = () => {
-      const wasPlaying = !video.paused;
-      activeKey = '';
-      video.replaceChildren();
-      if (wasPlaying && !manuallyPaused) start();
-    };
-    mobileQuery.addEventListener?.('change', switchSource);
+    const resizeObserver = new ResizeObserver(() => {
+      if (!manuallyPaused && activeSource && activeSource !== pickSource()) {
+        stop();
+        start();
+      }
+    });
+    resizeObserver.observe(document.documentElement);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop();
       else if (!manuallyPaused) start();
@@ -222,7 +176,7 @@
     });
 
     updateToggle(false);
-    if (!manuallyPaused) start();
+    start();
   });
 
   document.querySelectorAll('[data-stream-overview]').forEach((card) => {
